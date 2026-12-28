@@ -566,6 +566,15 @@ body.signed-in #saveSettings,body.signed-in #panel-settings .foot{display:none!i
 .realStat{border:1px solid rgba(212,175,105,.4);border-radius:18px;padding:16px;background:rgba(255,248,230,.04)}
 .realStat b{font-size:32px;display:block;color:#ecd29a}
 .realStat span{font-size:13px;opacity:.85}
+.profileChip{display:none;align-items:center;gap:9px;border:1px solid rgba(212,175,105,.5);border-radius:999px;padding:5px 13px 5px 5px;background:rgba(212,175,105,.1)}
+body.signed-in .profileChip{display:inline-flex}
+.profileChip img,.avatarInit{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.avatarInit{display:grid;place-items:center;background:linear-gradient(125deg,#ecd29a,#c49b4a);color:#1d1503;font-weight:900}
+.profileChip b{font-size:14px;color:#f5efe3}.profileChip small{display:block;font-size:11px;opacity:.75;color:#f5efe3}
+.drawerProfile{display:none;align-items:center;gap:11px;margin:4px 0 14px;padding:12px;border:1px solid rgba(212,175,105,.4);border-radius:16px}
+body.signed-in .drawerProfile{display:flex}
+.drawerProfile img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.drawerProfile .avatarInit{width:44px;height:44px;font-size:18px}
 </style>
 </head>
 <body>
@@ -579,6 +588,7 @@ body.signed-in #saveSettings,body.signed-in #panel-settings .foot{display:none!i
   <button id="btnSignIn" type="button" style="padding:9px 14px;border-radius:999px;border:0;background:linear-gradient(125deg,#ecd29a,#c49b4a);font-weight:800;cursor:pointer">Sign in</button>
   <button id="btnSignUp" type="button" style="padding:9px 14px;border-radius:999px;border:1px solid #c49b4a;background:transparent;color:#ecd29a;font-weight:700;cursor:pointer">Create account</button>
   <button id="btnGoogle" type="button" style="padding:9px 14px;border-radius:999px;border:1px solid #c49b4a;background:transparent;color:#ecd29a;font-weight:700;cursor:pointer">Google</button>
+  <span class="profileChip" id="profileChip"></span>
   <button id="btnSignOut" type="button" hidden style="padding:9px 14px;border-radius:999px;border:1px solid #c49b4a;background:transparent;color:#ecd29a;font-weight:700;cursor:pointer">Sign out</button>
  </div>
  <div id="authMsg" role="status" style="max-width:1100px;margin:6px auto 0;font-size:13px;color:#ecd29a"></div>
@@ -593,6 +603,7 @@ body.signed-in #saveSettings,body.signed-in #panel-settings .foot{display:none!i
     </div>
     <button class="drawerClose" id="drawerClose" type="button" aria-label="Close menu">✕</button>
     <span class="demo-badge" style="align-self:flex-start;margin:4px 0 12px">Demo · Simulated data</span>
+    <div class="drawerProfile" id="drawerProfile"></div>
     <nav id="sideNav"></nav>
     <div class="sidefoot"><b style="color:var(--ink)">Approval gate is ON.</b><br>Nothing is sent to any client without your explicit approval of the exact draft.</div>
   </aside>
@@ -1540,7 +1551,7 @@ function mount(){
  if(jobs)jobs.insertAdjacentHTML("afterbegin",'<div id="onlineJobs">'+card("Check a real job (paste it here)",input("jobTitle","Job title")+input("jobBudget","Budget e.g. $300 or $15/hr")+area("jobText","Paste the full job description here…",12000)+btn("btnScore","Score + draft proposal")+'<div id="jobResult" aria-live="polite"></div>')+'</div>');
  if(appr)appr.insertAdjacentHTML("afterbegin",'<div id="onlineApprovals"></div>');
  if(crm)crm.insertAdjacentHTML("afterbegin",'<div id="onlineClients">'+card("Add a client",input("clName","Client / business name")+input("clContact","Contact (email or profile link)")+input("clNeed","What they need")+btn("btnClient","Save client to cloud"))+'<div id="clientList"></div></div>');
- if(set)set.insertAdjacentHTML("afterbegin",'<div id="onlineSettings">'+card("Your profile (cloud saved)",input("pfName","Your name")+input("pfRate","Hourly rate e.g. 12","number")+input("pfSkills","Skills, comma separated")+btn("btnProfile","Save profile"))+'</div>');
+ if(set)set.insertAdjacentHTML("afterbegin",'<div id="onlineSettings">'+card("My account — profile (cloud saved)",input("pfName","Your name")+input("pfRate","Hourly rate e.g. 12","number")+input("pfSkills","Skills, comma separated")+btn("btnProfile","Save profile"))+'</div>');
  if(rep)rep.insertAdjacentHTML("afterbegin",'<div id="onlineReports"></div>');
  if(inbox)inbox.insertAdjacentHTML("afterbegin",'<div id="onlineInbox">'+card("Paste a client message",area("msgPaste","Client ka message yahan paste karo…",6000)+btn("btnMsgDraft","Draft reply")+'<div id="msgResult" aria-live="polite"></div>')+'</div>');
  $("#btnScore").onclick=scoreJob; var bm=$("#btnMsgDraft"); if(bm)bm.onclick=draftReply; $("#btnClient").onclick=addClient; $("#btnProfile").onclick=saveProfile;
@@ -1587,7 +1598,7 @@ function addClient(){
 }
 function saveProfile(){
  if(needLogin())return;
- db.collection("users").doc(user.uid).set({name:$("#pfName").value.trim().slice(0,120),rate:Math.min(1000,Math.max(0,parseFloat($("#pfRate").value)||12)),skills:$("#pfSkills").value.trim().slice(0,500),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).then(function(){msg("Profile cloud me save ho gaya.")}).catch(function(e){msg("Save nahi hua: "+e.message)});
+ db.collection("users").doc(user.uid).set({name:$("#pfName").value.trim().slice(0,120),rate:Math.min(1000,Math.max(0,parseFloat($("#pfRate").value)||12)),skills:$("#pfSkills").value.trim().slice(0,500),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).then(function(){msg("Profile cloud me save ho gaya.");renderProfile(user,$("#pfName").value.trim()||null)}).catch(function(e){msg("Save nahi hua: "+e.message)});
 }
 function renderClients(snap){
  var el=$("#clientList"); if(!el)return;
@@ -1614,6 +1625,16 @@ function renderApprovals(snap){
  }});
 }
 
+
+function renderProfile(u,profileName){
+ var chip=$("#profileChip"), dr=$("#drawerProfile");
+ if(!u){if(chip)chip.innerHTML="";if(dr)dr.innerHTML="";return}
+ var name=profileName||u.displayName||(u.email?u.email.split("@")[0]:"Yousaf");
+ var init=(name||"Y").trim().charAt(0).toUpperCase();
+ var av=u.photoURL?'<img src="'+esc(u.photoURL)+'" alt="" referrerpolicy="no-referrer">':'<span class="avatarInit">'+esc(init)+'</span>';
+ if(chip)chip.innerHTML=av+'<span><b>'+esc(name)+'</b><small>'+esc(u.email||"")+'</small></span>';
+ if(dr)dr.innerHTML=av+'<span><b>'+esc(name)+'</b><br><small style="opacity:.75">'+esc(u.email||"")+'</small></span>';
+}
 function renderReal(){
  var dash=$("#onlineDash"), rep=$("#onlineReports");
  if(!user){if(dash)dash.innerHTML=card("Demo mode","<p>Ye numbers aur jobs sirf demo hain. Sign in karte hi tumhara asal cloud data ayega.</p>");if(rep)rep.innerHTML="";return}
@@ -1634,7 +1655,7 @@ function listen(){
  unsubs.push(db.collection("users").doc(user.uid).collection("clients").orderBy("createdAt","desc").limit(100).onSnapshot(function(snap){counts.clients=snap.size;renderClients(snap);renderReal()},function(e){msg(e.message)}));
  unsubs.push(db.collection("users").doc(user.uid).collection("approvals").orderBy("createdAt","desc").limit(100).onSnapshot(function(snap){counts.approvals=snap.size;counts.pending=0;snap.forEach(function(d){if((d.data().status||"pending")==="pending")counts.pending++});renderApprovals(snap);renderReal()},function(e){msg(e.message)}));
  unsubs.push(db.collection("users").doc(user.uid).collection("jobs").limit(200).onSnapshot(function(snap){counts.jobs=snap.size;renderReal()},function(){}));
- db.collection("users").doc(user.uid).get().then(function(s){if(s.exists){var d=s.data();if($("#pfName")){$("#pfName").value=d.name||"";$("#pfRate").value=d.rate||12;$("#pfSkills").value=d.skills||""}}}).catch(function(){});
+ db.collection("users").doc(user.uid).get().then(function(s){if(s.exists){var d=s.data();if($("#pfName")){$("#pfName").value=d.name||(user.displayName||"");$("#pfRate").value=d.rate||12;$("#pfSkills").value=d.skills||""} renderProfile(user,d.name||null)}}).catch(function(){});
 }
 
 window.__fbmSaveConnectionPref=function(platform){
@@ -1659,7 +1680,7 @@ auth.onAuthStateChanged(function(u){
  $("#btnSignOut").hidden=!u;
  ["authEmail","authPass","btnSignIn","btnSignUp","btnGoogle"].forEach(function(id){document.getElementById(id).style.display=u?"none":""});
  $("#authState").textContent=u?("Signed in: "+(u.email||"")):("Demo mode — sign in for your real cloud data"); $("#authState").classList.toggle("signed",!!u);
- renderReal();
+ renderProfile(u); renderReal();
 });
 function creds(){return{email:$("#authEmail").value.trim(),pass:$("#authPass").value}}
 $("#btnSignIn").onclick=function(){var c=creds();auth.signInWithEmailAndPassword(c.email,c.pass).then(function(){msg("Sign in ho gaya.")}).catch(function(e){msg(e.message)})};
