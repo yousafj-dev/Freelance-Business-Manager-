@@ -272,6 +272,49 @@ input[type="range"]{accent-color:var(--teal);width:170px;height:36px}
 .empty{text-align:center;padding:34px 18px;color:var(--muted);font-weight:700;line-height:1.6}
 .empty h3{color:var(--ink);margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== mobile drawer + connect (28 Dec update) ===== */
+html,body{overflow-x:hidden;max-width:100%}
+.menuBtn{display:none}
+.drawerScrim{display:none}
+.connectGrid{display:grid;gap:14px;margin-top:14px}
+@media(min-width:720px){.connectGrid{grid-template-columns:repeat(3,1fr)}}
+.connectCard{display:flex;flex-direction:column;gap:8px}
+.connectCard .rowline{display:flex;align-items:center;gap:11px}
+.connectCard h3{font-size:17px}
+.connectCard p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0;flex:1}
+.connStatus{font-size:11.5px;font-weight:800;letter-spacing:.04em;border-radius:99px;padding:4px 10px;background:var(--amberbg);color:var(--gold);white-space:nowrap}
+.connectPanel{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom,0px)) 12px;z-index:90;max-width:560px;margin:0 auto;
+  background:linear-gradient(165deg,rgba(28,21,12,.98),rgba(12,9,6,.98));border:1px solid rgba(212,175,105,.45);border-radius:22px;
+  padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.65);display:none}
+.connectPanel.show{display:block;animation:panelIn .35s cubic-bezier(.2,.9,.25,1)}
+.connectPanel h3{font-size:19px;margin-bottom:8px}
+.connectPanel p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 10px}
+.connectPanel .acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.panelScrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:89;display:none}
+.panelScrim.show{display:block}
+@media(max-width:919px){
+  .app{grid-template-columns:1fr;max-width:100%}
+  main{padding:14px 14px 28px;width:100%}
+  .sidebar{display:flex;flex-direction:column;gap:6px;position:fixed;top:0;left:0;bottom:0;z-index:80;
+    width:min(84vw,320px);height:100dvh;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-105%);transition:transform .38s cubic-bezier(.2,.9,.25,1);
+    box-shadow:30px 0 70px rgba(0,0,0,.55);overflow-y:auto}
+  body.drawer-open .sidebar{transform:translateX(0)}
+  body.drawer-open{overflow:hidden}
+  .drawerScrim{display:block;position:fixed;inset:0;z-index:79;background:rgba(0,0,0,.58);
+    opacity:0;pointer-events:none;transition:opacity .3s}
+  body.drawer-open .drawerScrim{opacity:1;pointer-events:auto}
+  .topbar{position:sticky;top:0;z-index:60;padding:10px 2px;margin:-6px -2px 12px;
+    background:linear-gradient(180deg,rgba(10,8,6,.94),rgba(10,8,6,.82));backdrop-filter:blur(14px)}
+  .menuBtn{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:14px;
+    border:1px solid rgba(212,175,105,.45);background:rgba(212,175,105,.10);color:#ecd29a;font-size:24px;line-height:1}
+  .drawerClose{display:grid;place-items:center;width:42px;height:42px;margin-left:auto;border-radius:12px;
+    border:1px solid rgba(212,175,105,.4);background:transparent;color:#ecd29a;font-size:20px}
+  .topbar .brandmark{width:40px;height:40px}
+  .clock{display:none}
+}
+@media(min-width:920px){.drawerClose{display:none}}
 </style>
 
 <style id="premium-redesign">
@@ -471,11 +514,13 @@ input[type="range"]{accent-color:#cfa855}
 </div>
 
 <div class="app">
-  <aside class="sidebar" aria-label="Main">
+  <div class="drawerScrim" id="drawerScrim" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Main">
     <div class="brand">
       <div class="brandmark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
       <div><b>Freelance Business<br>Manager</b><span>Developer Team</span></div>
     </div>
+    <button class="drawerClose" id="drawerClose" type="button" aria-label="Close menu">✕</button>
     <span class="demo-badge" style="align-self:flex-start;margin:4px 0 12px">Demo · Simulated data</span>
     <nav id="sideNav"></nav>
     <div class="sidefoot"><b style="color:var(--ink)">Approval gate is ON.</b><br>Nothing is sent to any client without your explicit approval of the exact draft.</div>
@@ -483,6 +528,7 @@ input[type="range"]{accent-color:#cfa855}
 
   <main>
     <div class="topbar">
+      <button class="menuBtn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">⋮</button>
       <div class="brand">
         <div class="brandmark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <div><b>Freelance Manager</b><span>Developer Team</span></div>
@@ -523,6 +569,9 @@ input[type="range"]{accent-color:#cfa855}
         </div>
       </div>
 
+      
+      <div class="secthead"><h2>Connect your accounts</h2><p>Official access only — no bots, no scraping</p></div>
+      <div class="connectGrid" id="connectGridDash"></div>
       <div class="secthead"><h2>Connection health</h2><p>Simulated for this demo</p></div>
       <div class="grid cols3" id="connGrid"></div>
 
@@ -694,6 +743,9 @@ input[type="range"]{accent-color:#cfa855}
           <span class="pill amber">Demo</span>
         </div>
       </div>
+      
+      <div class="secthead"><h2>Connect your accounts</h2><p>Official access only — no bots, no scraping</p></div>
+      <div class="connectGrid" id="connectGridSettings"></div>
       <button class="btn primary" type="button" id="saveSettings" style="margin-top:16px;width:100%">Save demo settings</button>
       <p class="foot">Settings apply in this demo session only. Nothing is stored or sent anywhere.</p>
     </section>
@@ -702,6 +754,17 @@ input[type="range"]{accent-color:#cfa855}
   </main>
 </div>
 
+
+<div class="panelScrim" id="panelScrim"></div>
+<div class="connectPanel" id="connectPanel" role="dialog" aria-modal="true" aria-labelledby="connectPanelTitle">
+  <h3 id="connectPanelTitle">Connect</h3>
+  <div id="connectPanelBody"></div>
+  <div class="acts">
+    <button class="btn primary" type="button" id="connectManualJob">Paste a job</button>
+    <button class="btn" type="button" id="connectManualMsg">Paste client message</button>
+    <button class="btn ghost" type="button" id="connectPanelClose">Close</button>
+  </div>
+</div>
 <nav class="bottomnav" id="bottomNav" aria-label="Main"></nav>
 <div class="notif" id="notif" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1307,6 +1370,80 @@ $("#simulateBtn").addEventListener("click",function(){
 requestAnimationFrame(function(){animateMeters(document);showTab("dashboard")});
 </script>
 
+<script>
+/* ===== mobile drawer + connect (28 Dec update) ===== */
+(function(){
+"use strict";
+var body=document.body;
+function setDrawer(open){
+  body.classList.toggle("drawer-open",!!open);
+  var b=document.getElementById("menuBtn");
+  if(b)b.setAttribute("aria-expanded",open?"true":"false");
+}
+var mb=document.getElementById("menuBtn");
+if(mb)mb.addEventListener("click",function(){setDrawer(!body.classList.contains("drawer-open"))});
+var dc=document.getElementById("drawerClose");
+if(dc)dc.addEventListener("click",function(){setDrawer(false)});
+var ds=document.getElementById("drawerScrim");
+if(ds)ds.addEventListener("click",function(){setDrawer(false)});
+document.addEventListener("click",function(e){
+  if(e.target.closest("#sideNav [data-tab]"))setDrawer(false);
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){setDrawer(false);closePanel();}});
+
+var PLATFORMS=[
+ {id:"upwork",name:"Upwork",letter:"Up",color:"#2e7d32",
+  blurb:"Jobs check, fit score aur proposal draft — Connects bachane ke liye.",
+  detail:"Upwork ka official API access approval ke baghair nahi milta, is liye ye abhi connected nahi hai. Bot ya scraping hum nahi chalate — us se tumhara account band ho sakta hai. Jab tak official ijazat nahi milti, job yahan paste karo, agent foran check karke draft bana dega. Bhejna hamesha tumhare Approve ke baad, tumhare apne tap se hoga."},
+ {id:"fiverr",name:"Fiverr",letter:"Fi",color:"#0a7a55",
+  blurb:"Gig ready copy, buyer message ka jawab draft, order ki tafseel.",
+  detail:"Fiverr bahar ke agent ko inbox parhne ki official ijazat aam tor par nahi deta, is liye ye abhi connected nahi hai. Koi bot ya password wala shortcut nahi chalega — account ki hifazat sab se pehle hai. Buyer ka message yahan paste karo, jawab ka draft tayyar milega. Gig ki copy Gig Studio se ready milti hai."},
+ {id:"direct",name:"Direct clients",letter:"Dc",color:"#3556a8",
+  blurb:"Public websites se business leads, saboot aur link ke saath.",
+  detail:"Direct clients ke liye kisi account ki zaroorat nahi. Agent public websites dekhta hai — kis business ki website purani hai ya hai hi nahi — aur har lead saboot ke saath deta hai. Rabta karne se pehle draft tumhare Approve se guzrega, baghair ijazat kisi ko message nahi jayega."}
+];
+function cardHTML(p){
+  return '<div class="card connectCard rise"><div class="rowline">'
+   +'<span class="avatar" style="background:'+p.color+'">'+p.letter+'</span>'
+   +'<h3>'+p.name+'</h3><span style="flex:1"></span>'
+   +'<span class="connStatus" data-conn-status="'+p.id+'">Not connected</span></div>'
+   +'<p>'+p.blurb+'</p>'
+   +'<button class="btn primary" type="button" data-connect="'+p.id+'">Connect '+p.name+'</button></div>';
+}
+["connectGridDash","connectGridSettings"].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)el.innerHTML=PLATFORMS.map(cardHTML).join("");
+});
+var panel=document.getElementById("connectPanel"), scrim=document.getElementById("panelScrim");
+function openPanel(p){
+  document.getElementById("connectPanelTitle").textContent="Connect "+p.name;
+  document.getElementById("connectPanelBody").innerHTML="<p>"+p.detail+"</p>"
+    +'<p><b>Status:</b> <span data-conn-status="'+p.id+'">Not connected</span> · Official approval pending</p>';
+  panel.classList.add("show"); scrim.classList.add("show");
+  if(window.__fbmSaveConnectionPref)window.__fbmSaveConnectionPref(p.id);
+}
+function closePanel(){panel.classList.remove("show");scrim.classList.remove("show");}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-connect]");
+  if(b){var p=PLATFORMS.filter(function(x){return x.id===b.getAttribute("data-connect")})[0];if(p)openPanel(p);return;}
+});
+document.getElementById("connectPanelClose").addEventListener("click",closePanel);
+scrim.addEventListener("click",closePanel);
+document.getElementById("connectManualJob").addEventListener("click",function(){
+  closePanel(); if(typeof showTab==="function")showTab("jobs");
+  setTimeout(function(){var t=document.getElementById("jobText");if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.focus();}},350);
+});
+document.getElementById("connectManualMsg").addEventListener("click",function(){
+  closePanel(); if(typeof showTab==="function")showTab("inbox");
+  setTimeout(function(){var t=document.getElementById("msgPaste");if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.focus();}},350);
+});
+window.__fbmSetConnStatus=function(map){
+  Object.keys(map||{}).forEach(function(k){
+    document.querySelectorAll('[data-conn-status="'+k+'"]').forEach(function(el){el.textContent=map[k];});
+  });
+};
+})();
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -1327,13 +1464,14 @@ function area(id,ph,max){return '<textarea id="'+id+'" rows="6" maxlength="'+(ma
 function btn(id,label){return '<button id="'+id+'" type="button" style="padding:11px 18px;border-radius:999px;border:0;background:linear-gradient(125deg,#ecd29a,#c49b4a);color:#1d1503;font-weight:800;cursor:pointer;margin:6px 6px 6px 0">'+esc(label)+'</button>'}
 function mount(){
  if($("#onlineJobs"))return;
- var jobs=$("#panel-jobs"), appr=$("#panel-approvals"), crm=$("#panel-crm"), set=$("#panel-settings"), dash=$("#panel-dashboard");
+ var jobs=$("#panel-jobs"), appr=$("#panel-approvals"), crm=$("#panel-crm"), set=$("#panel-settings"), dash=$("#panel-dashboard"), inbox=$("#panel-inbox");
  if(dash)dash.insertAdjacentHTML("afterbegin",'<div id="onlineDash"></div>');
  if(jobs)jobs.insertAdjacentHTML("afterbegin",'<div id="onlineJobs">'+card("Check a real job (paste it here)",input("jobTitle","Job title")+input("jobBudget","Budget e.g. $300 or $15/hr")+area("jobText","Paste the full job description here…",12000)+btn("btnScore","Score + draft proposal")+'<div id="jobResult" aria-live="polite"></div>')+'</div>');
  if(appr)appr.insertAdjacentHTML("afterbegin",'<div id="onlineApprovals"></div>');
  if(crm)crm.insertAdjacentHTML("afterbegin",'<div id="onlineClients">'+card("Add a client",input("clName","Client / business name")+input("clContact","Contact (email or profile link)")+input("clNeed","What they need")+btn("btnClient","Save client to cloud"))+'<div id="clientList"></div></div>');
  if(set)set.insertAdjacentHTML("afterbegin",'<div id="onlineSettings">'+card("Your profile (cloud saved)",input("pfName","Your name")+input("pfRate","Hourly rate e.g. 12","number")+input("pfSkills","Skills, comma separated")+btn("btnProfile","Save profile"))+'</div>');
- $("#btnScore").onclick=scoreJob; $("#btnClient").onclick=addClient; $("#btnProfile").onclick=saveProfile;
+ if(inbox)inbox.insertAdjacentHTML("afterbegin",'<div id="onlineInbox">'+card("Paste a client message",area("msgPaste","Client ka message yahan paste karo…",6000)+btn("btnMsgDraft","Draft reply")+'<div id="msgResult" aria-live="polite"></div>')+'</div>');
+ $("#btnScore").onclick=scoreJob; var bm=$("#btnMsgDraft"); if(bm)bm.onclick=draftReply; $("#btnClient").onclick=addClient; $("#btnProfile").onclick=saveProfile;
 }
 function needLogin(){if(!user){msg("Pehle sign in karo — demo data save nahi hota.");window.scrollTo({top:0,behavior:"smooth"});return true}return false}
 var SKILLS=["website","web","next.js","react","flutter","android","app","firebase","javascript","wordpress","ecommerce","e-commerce","shop","dashboard","api","ai","chatbot","landing","business"];
@@ -1352,6 +1490,17 @@ function scoreJob(){
  $("#draftText").value=draft;
  $("#btnCopyDraft").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($("#draftText").value);msg("Draft copy ho gaya.")};
  $("#btnSaveDraft").onclick=saveDraft;
+}
+
+function draftReply(){
+ var text=$("#msgPaste").value.trim().slice(0,6000);
+ if(text.length<10){$("#msgResult").innerHTML="<p>Message thora aur paste karo.</p>";return}
+ var draft="Assalam o Alaikum, thank you for your message. I understand what you need, and I can help with this. Before starting I will confirm exactly what will be built, the price and the delivery time, so there are no surprises. Please share any examples or files you have, and I will reply with a clear plan. — Shahzada Yousaf, Developer Team";
+ window._lastDraft={title:"Client reply draft",budget:"",score:0,content:draft,sourceText:text.slice(0,4000)};
+ $("#msgResult").innerHTML=area("msgDraftText","",4000)+btn("btnSaveMsgDraft","Save draft for approval")+btn("btnCopyMsgDraft","Copy draft");
+ $("#msgDraftText").value=draft;
+ $("#btnCopyMsgDraft").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($("#msgDraftText").value);msg("Draft copy ho gaya.")};
+ $("#btnSaveMsgDraft").onclick=function(){if(needLogin())return;var d=window._lastDraft;d.content=$("#msgDraftText").value.slice(0,4000);d.status="pending";d.kind="reply";d.createdAt=firebase.firestore.FieldValue.serverTimestamp();db.collection("users").doc(user.uid).collection("approvals").add(d).then(function(){msg("Reply draft Approval Centre me save ho gaya.")}).catch(function(e){msg("Save nahi hua: "+e.message)})};
 }
 function saveDraft(){
  if(needLogin())return; var d=window._lastDraft; if(!d)return;
@@ -1398,8 +1547,26 @@ function listen(){
  unsubs.push(db.collection("users").doc(user.uid).collection("approvals").orderBy("createdAt","desc").limit(100).onSnapshot(renderApprovals,function(e){msg(e.message)}));
  db.collection("users").doc(user.uid).get().then(function(s){if(s.exists){var d=s.data();if($("#pfName")){$("#pfName").value=d.name||"";$("#pfRate").value=d.rate||12;$("#pfSkills").value=d.skills||""}}}).catch(function(){});
 }
+
+window.__fbmSaveConnectionPref=function(platform){
+ if(!user)return;
+ var data={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ data[platform+"Status"]="official-approval-pending";
+ data[platform+"Pref"]="manual-paste";
+ db.collection("users").doc(user.uid).collection("settings").doc("connections").set(data,{merge:true})
+  .then(function(){msg("Connection preference cloud me save ho gayi.")})
+  .catch(function(){msg("Preference save nahi hui — Firestore rules ka naya version publish karna hoga.")});
+};
+function loadConnectionPrefs(){
+ if(!user)return;
+ db.collection("users").doc(user.uid).collection("settings").doc("connections").get().then(function(s){
+  if(!s.exists||!window.__fbmSetConnStatus)return; var d=s.data(),map={};
+  ["upwork","fiverr","direct"].forEach(function(k){if(d[k+"Status"])map[k]="Approval pending";});
+  window.__fbmSetConnStatus(map);
+ }).catch(function(){});
+}
 auth.onAuthStateChanged(function(u){
- user=u; mount(); listen();
+ user=u; mount(); listen(); loadConnectionPrefs();
  $("#btnSignOut").hidden=!u;
  ["authEmail","authPass","btnSignIn","btnSignUp","btnGoogle"].forEach(function(id){document.getElementById(id).style.display=u?"none":""});
  $("#authState").textContent=u?("Signed in: "+(u.email||"")+" — your real cloud data"):("Demo mode — sign in for your real cloud data");
