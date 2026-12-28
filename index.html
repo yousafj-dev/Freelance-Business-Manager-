@@ -615,7 +615,7 @@ body.signed-in #saveSettings,body.signed-in #panel-settings .foot{display:none!i
     <section class="panel show" id="panel-dashboard" aria-label="Dashboard">
       <div class="hero rise">
         <span class="demo-badge">Demo preview · Simulated</span>
-        <h1 style="margin-top:14px">Assalam o Alaikum, Yousaf.<br>Your freelance desk is ready.</h1>
+        <h1 style="margin-top:14px"><span id="greeting">Assalam o Alaikum, Yousaf.</span><br>Your freelance desk is ready.</h1>
         <p>Jobs checked, fit scored, drafts prepared — and every single one waiting for your tap. Shahzada Yousaf · Web, Android &amp; AI developer · $12/hr · Next.js / React / Flutter.</p>
         <div class="row">
           <span class="scan"><span class="dot"></span><span id="scanText">Scanning Upwork jobs (demo)…</span></span>
@@ -1679,6 +1679,13 @@ $("#btnGoogle").onclick=function(){
 $("#btnSignOut").onclick=function(){auth.signOut()};
 mount();
 })();
+</script>
+<script>
+(function(){function greet(){var el=document.getElementById("greeting");if(!el)return;
+var h=parseInt(new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:"Asia/Karachi"}).format(new Date()),10);
+var g=h>=5&&h<12?"Good morning":h>=12&&h<17?"Good afternoon":h>=17&&h<21?"Good evening":"Good night";
+el.textContent=g+", Yousaf.";}
+greet();setInterval(function(){if(!document.hidden)greet()},60000);})();
 </script>
 </body>
 </html>
