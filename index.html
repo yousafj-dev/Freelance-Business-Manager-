@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
 <title>AI Freelance Business Manager — Online</title>
-<!-- fbm-fix-2026-12-28-google-redirect-hamburger1100 -->
+<!-- fbm-fix-2026-12-28-google-popup-first-v4 -->
 <meta http-equiv="Cache-Control" content="no-cache">
 
 
@@ -1674,17 +1674,18 @@ auth.onAuthStateChanged(function(u){
 function creds(){return{email:$("#authEmail").value.trim(),pass:$("#authPass").value}}
 $("#btnSignIn").onclick=function(){var c=creds();auth.signInWithEmailAndPassword(c.email,c.pass).then(function(){msg("Sign in ho gaya.")}).catch(function(e){msg(e.message)})};
 $("#btnSignUp").onclick=function(){var c=creds();if(c.pass.length<8){msg("Password kam az kam 8 haroof ka rakho.");return}auth.createUserWithEmailAndPassword(c.email,c.pass).then(function(){msg("Account ban gaya, sign in ho gaya.")}).catch(function(e){msg(e.message)})};
-function googleErr(e){var m=(e&&e.message)||"Google login nahi hua.";if(e&&e.code==="auth/internal-error")m="Google login me masla aya. Page refresh karke dobara Google dabao; agar phir bhi na ho to email/password se sign in karo.";msg(m)}
-auth.getRedirectResult().then(function(r){if(r&&r.user)msg("✅ Google se login ho gaya: "+(r.user.displayName||r.user.email||""))}).catch(googleErr);
+function googleErr(e){var code=(e&&e.code)||"auth/unknown",m=(e&&e.message)||"";msg("Google login nahi hua ("+code+"). Dobara Google dabao; agar phir bhi na ho to ye code batao. "+m)}
+function googleOk(u){if(u)msg("✅ Google se login ho gaya: "+(u.email||u.displayName||""))}
+auth.getRedirectResult().then(function(r){if(r&&r.user)googleOk(r.user)}).catch(googleErr);
 $("#btnGoogle").onclick=function(){
  var provider=new firebase.auth.GoogleAuthProvider();
- var isTouch=(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||("ontouchstart" in window)||navigator.maxTouchPoints>0||window.innerWidth<=1100;
  msg("Google login khul raha hai…");
- if(isTouch){auth.signInWithRedirect(provider).catch(googleErr)}
- else{auth.signInWithPopup(provider).catch(function(e){
-   if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/popup-closed-by-user"||e.code==="auth/internal-error")){auth.signInWithRedirect(provider).catch(googleErr)}
+ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){}).then(function(){
+  return auth.signInWithPopup(provider);
+ }).then(function(r){googleOk(r&&r.user)}).catch(function(e){
+   if(e&&e.code==="auth/popup-blocked"){msg("Popup band ho gaya, ab Google page par le ja raha hoon…");auth.signInWithRedirect(provider).catch(googleErr)}
    else googleErr(e);
- })}
+ });
 };
 $("#btnSignOut").onclick=function(){auth.signOut()};
 mount();
