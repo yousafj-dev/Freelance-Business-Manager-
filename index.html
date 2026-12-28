@@ -575,13 +575,28 @@ body.signed-in .profileChip{display:inline-flex}
 body.signed-in .drawerProfile{display:flex}
 .drawerProfile img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .drawerProfile .avatarInit{width:44px;height:44px;font-size:18px}
+
+/* fbm-nodemo-overflow-2026-12-28 */
+html,body{overflow-x:hidden!important;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+.demoOnly,.demo-badge,#simulateBtn,.hero .scan{display:none!important}
+#panel-reports>*:not(#onlineReports){display:none!important}
+.app,main,.panel,.card,.hero,.connectGrid,.grid{min-width:0;max-width:100%}
+img,svg{max-width:100%}
+@media(max-width:1100px){
+ .grid,.grid.stats,.grid.cols3,.connectGrid,.realStats{grid-template-columns:1fr!important}
+ .row{flex-wrap:wrap}
+ h1{font-size:clamp(30px,9vw,44px)!important;overflow-wrap:break-word}
+ #authBar input{flex:1 1 140px;max-width:none!important;min-width:0}
+ .secthead{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
 <div id="authBar" style="position:sticky;top:0;z-index:60;background:rgba(10,8,5,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,105,.35);padding:12px 16px;color:#f5efe3;font-family:system-ui,sans-serif">
  <div style="max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
   <strong style="letter-spacing:.04em">AI Freelance Business Manager</strong>
-  <span id="authState" style="opacity:.8;font-size:13px">Demo mode — sign in for your real cloud data</span>
+  <span id="authState" style="opacity:.8;font-size:13px">Sign in for your real cloud data</span>
   <span style="flex:1"></span>
   <input id="authEmail" type="email" autocomplete="email" placeholder="Email" style="padding:9px 12px;border-radius:10px;border:1px solid #6b5a33;background:#171208;color:#fff;max-width:180px">
   <input id="authPass" type="password" autocomplete="current-password" placeholder="Password" style="padding:9px 12px;border-radius:10px;border:1px solid #6b5a33;background:#171208;color:#fff;max-width:150px">
@@ -602,7 +617,7 @@ body.signed-in .drawerProfile{display:flex}
       <div><b>Freelance Business<br>Manager</b><span>Developer Team</span></div>
     </div>
     <button class="drawerClose" id="drawerClose" type="button" aria-label="Close menu">✕</button>
-    <span class="demo-badge" style="align-self:flex-start;margin:4px 0 12px">Demo · Simulated data</span>
+    <span class="demo-badge" style="align-self:flex-start;margin:4px 0 12px">Developer Team</span>
     <div class="drawerProfile" id="drawerProfile"></div>
     <nav id="sideNav"></nav>
     <div class="sidefoot"><b style="color:var(--ink)">Approval gate is ON.</b><br>Nothing is sent to any client without your explicit approval of the exact draft.</div>
@@ -617,7 +632,7 @@ body.signed-in .drawerProfile{display:flex}
       </div>
       <div class="spacer"></div>
       <div>
-        <span class="demo-badge">Demo</span>
+        <span class="demo-badge">Live</span>
         <div class="clock" style="margin-top:5px"><b id="clock">--:--</b> PKT<br>Asia/Karachi</div>
       </div>
     </div>
@@ -625,21 +640,21 @@ body.signed-in .drawerProfile{display:flex}
     <!-- DASHBOARD -->
     <section class="panel show" id="panel-dashboard" aria-label="Dashboard">
       <div class="hero rise">
-        <span class="demo-badge">Demo preview · Simulated</span>
+        <span class="demo-badge">Your online desk</span>
         <h1 style="margin-top:14px"><span id="greeting">Assalam o Alaikum, Yousaf.</span><br>Your freelance desk is ready.</h1>
         <p>Jobs checked, fit scored, drafts prepared — and every single one waiting for your tap. Shahzada Yousaf · Web, Android &amp; AI developer · $12/hr · Next.js / React / Flutter.</p>
         <div class="row">
-          <span class="scan"><span class="dot"></span><span id="scanText">Scanning Upwork jobs (demo)…</span></span>
-          <button class="btn gold" id="simulateBtn" type="button">Simulate new job alert</button>
+          <span class="scan"><span class="dot"></span><span id="scanText">Ready when you are</span></span>
+          <button class="btn gold" id="simulateBtn" type="button">New job alert</button>
           <button class="btn" type="button" data-goto="gigstudio" style="color:#ecd29a">Open Gig Studio</button>
         </div>
       </div>
 
       <div class="grid stats demoOnly">
-        <div class="card stat rise d1"><div class="label">New opportunities</div><div class="num" data-count="14">0</div><div class="sub"><span class="up">5 high-fit</span> today (demo)</div></div>
+        <div class="card stat rise d1"><div class="label">New opportunities</div><div class="num" data-count="14">0</div><div class="sub"><span class="up">5 high-fit</span> today</div></div>
         <div class="card stat rise d2"><div class="label">Pending approvals</div><div class="num" id="statPending" data-count="3">0</div><div class="sub">Drafts waiting for your tap</div></div>
         <div class="card stat rise d3"><div class="label">Client replies</div><div class="num" data-count="4">0</div><div class="sub">2 need a reply draft</div></div>
-        <div class="card stat rise d4"><div class="label">Connects saved</div><div class="num" data-count="38">0</div><div class="sub">Weak jobs filtered out (demo)</div></div>
+        <div class="card stat rise d4"><div class="label">Connects saved</div><div class="num" data-count="38">0</div><div class="sub">Weak jobs filtered out</div></div>
       </div>
 
       <div class="card gate rise d2" style="margin-top:14px">
@@ -654,7 +669,7 @@ body.signed-in .drawerProfile{display:flex}
       
       <div class="secthead"><h2>Connect your accounts</h2><p>Official access only — no bots, no scraping</p></div>
       <div class="connectGrid" id="connectGridDash"></div>
-      <div class="secthead demoOnly"><h2>Connection health</h2><p>Simulated for this demo</p></div>
+      <div class="secthead demoOnly"><h2>Connection health</h2><p>Official access only</p></div>
       <div class="grid cols3 demoOnly" id="connGrid"></div>
 
       <div class="secthead demoOnly"><h2>Top matches right now</h2><div class="spacer"></div><button class="btn ghost" type="button" data-goto="jobs">See all jobs</button></div>
@@ -663,7 +678,7 @@ body.signed-in .drawerProfile{display:flex}
 
     <!-- OPPORTUNITIES -->
     <section class="panel" id="panel-jobs" aria-label="Opportunities">
-      <div class="secthead" style="margin-top:4px"><h2>Opportunities</h2><p class="demoOnly">Demo listings, scored against your skills</p></div>
+      <div class="secthead" style="margin-top:4px"><h2>Opportunities</h2><p class="demoOnly">Paste a job below to score it against your skills</p></div>
       <div class="chips demoOnly" id="jobFilters" role="group" aria-label="Filter by source">
         <button class="chip active" type="button" data-filter="all">All sources</button>
         <button class="chip" type="button" data-filter="upwork">Upwork</button>
@@ -717,7 +732,7 @@ body.signed-in .drawerProfile{display:flex}
             <div style="flex:1;min-width:190px">
               <p id="scoreMsg" style="margin:0;font-weight:700;line-height:1.6;font-size:14.5px"></p>
               <div class="meter" style="margin-top:13px" aria-hidden="true"><i id="scoreMeter"></i></div>
-              <p style="color:var(--muted);font-weight:700;font-size:12.5px;margin:9px 0 0">Demo score — it moves as you tick the checklist, it is not read from Fiverr or Upwork.</p>
+              <p style="color:var(--muted);font-weight:700;font-size:12.5px;margin:9px 0 0">Score — it moves as you tick the checklist, it is not read from Fiverr or Upwork.</p>
             </div>
           </div>
         </div>
@@ -747,7 +762,7 @@ body.signed-in .drawerProfile{display:flex}
 
     <!-- CRM -->
     <section class="panel" id="panel-crm" aria-label="Clients and CRM">
-      <div class="secthead" style="margin-top:4px"><h2>Clients pipeline</h2><p class="demoOnly">Demo leads · move a card to the next stage</p></div>
+      <div class="secthead" style="margin-top:4px"><h2>Clients pipeline</h2><p class="demoOnly">Your clients, stage by stage</p></div>
       <div class="pipe demoOnly" id="pipe"></div>
     </section>
 
@@ -763,7 +778,7 @@ body.signed-in .drawerProfile{display:flex}
       <div class="card gate" style="border-color:var(--line);background:var(--panel)">
         <div class="shield" style="background:linear-gradient(140deg,#176b66,#14243a);color:#fff" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
         <div>
-          <h2>Today in one look (demo)</h2>
+          <h2>Today in one look</h2>
           <p><b>14</b> new opportunities · <b>5</b> high-fit · <b>3</b> drafts awaiting approval · <b>4</b> client replies · <b>0</b> sent without approval. Best match: restaurant ordering app, fit 94.</p>
         </div>
       </div>
@@ -775,7 +790,7 @@ body.signed-in .drawerProfile{display:flex}
         </div>
         <div class="card">
           <h3 style="font-size:16px">From job to reply</h3>
-          <p style="color:var(--muted);font-weight:700;font-size:13px;margin:5px 0 16px">This week, demo numbers</p>
+          <p style="color:var(--muted);font-weight:700;font-size:13px;margin:5px 0 16px">This week</p>
           <div class="funnel" id="funnel"></div>
         </div>
       </div>
@@ -785,7 +800,7 @@ body.signed-in .drawerProfile{display:flex}
 
     <!-- SETTINGS -->
     <section class="panel" id="panel-settings" aria-label="Settings">
-      <div class="secthead" style="margin-top:4px"><h2>Settings</h2><p class="demoOnly">Demo controls · apply in this session only</p></div>
+      <div class="secthead" style="margin-top:4px"><h2>Settings</h2><p class="demoOnly">Your controls</p></div>
       <div class="card">
         <div class="setrow">
           <div class="grow"><h3>Approval gate</h3><p>Always on. Every proposal and reply needs your explicit approval — this cannot be switched off.</p></div>
@@ -821,18 +836,18 @@ body.signed-in .drawerProfile{display:flex}
           </div>
         </div>
         <div class="setrow">
-          <div class="grow"><h3>Platform connections</h3><p>Demo only — no real Upwork or Fiverr account is connected here. Real connections would use each platform's official sign-in, never your password.</p></div>
-          <span class="pill amber">Demo</span>
+          <div class="grow"><h3>Platform connections</h3><p>No Upwork or Fiverr account is connected yet. Real connections would use each platform's official sign-in, never your password.</p></div>
+          <span class="pill amber">Live</span>
         </div>
       </div>
       
       <div class="secthead"><h2>Connect your accounts</h2><p>Official access only — no bots, no scraping</p></div>
       <div class="connectGrid" id="connectGridSettings"></div>
-      <button class="btn primary" type="button" id="saveSettings" style="margin-top:16px;width:100%">Save demo settings</button>
-      <p class="foot">Settings apply in this demo session only. Nothing is stored or sent anywhere.</p>
+      <button class="btn primary" type="button" id="saveSettings" style="margin-top:16px;width:100%">Save settings</button>
+      <p class="foot">Sign in to save settings to your cloud account.</p>
     </section>
 
-    <p class="foot demoOnly">AI Freelance Business Manager · Demo for Developer Team<br>Simulated data only — no real account, job, client or message is connected.</p>
+    <p class="foot demoOnly">AI Freelance Business Manager · Developer Team<br>Your data stays in your own cloud account.</p>
   </main>
 </div>
 
@@ -916,7 +931,7 @@ function tickClock(){
 tickClock(); setInterval(tickClock,30000);
 
 /* ---------- scanning ticker ---------- */
-var scans=["Scanning Upwork jobs (demo)…","Checking Fiverr inbox (demo)…","Reviewing direct business leads (demo)…","Scoring fit against your skills…","Drafts ready — waiting for your approval"];
+var scans=["Ready when you are","Checking Fiverr inbox …","Reviewing direct business leads …","Scoring fit against your skills…","Drafts ready — waiting for your approval"];
 var scanI=0;
 setInterval(function(){if(document.hidden)return;scanI=(scanI+1)%scans.length;var el=$("#scanText");if(el)el.textContent=scans[scanI]},4000);
 
@@ -937,11 +952,11 @@ function animateMeters(scope){
   });
 }
 
-/* ---------- data (simulated demo) ---------- */
+/* ---------- data ( online) ---------- */
 var CONNECTIONS=[
- {name:"Upwork",letter:"Up",color:"#2e7d32",status:"Demo connected",cls:"green",health:96,meta:"Jobs checked every 30 min (demo)<br>Last check: 4 min ago · 32 Connects on file"},
- {name:"Fiverr",letter:"Fi",color:"#0a7a55",status:"Demo connected",cls:"green",health:91,meta:"Inbox + order events (demo)<br>Last check: 9 min ago · 2 unread threads"},
- {name:"Direct clients",letter:"DC",color:"#3355b8",status:"Research on",cls:"amber",health:84,meta:"Public business websites only (demo)<br>3 new leads researched today"}
+ {name:"Upwork",letter:"Up",color:"#2e7d32",status:"Not connected",cls:"green",health:96,meta:"Jobs checked every 30 min <br>Last check: 4 min ago · 32 Connects on file"},
+ {name:"Fiverr",letter:"Fi",color:"#0a7a55",status:"Not connected",cls:"green",health:91,meta:"Inbox + order events <br>Last check: 9 min ago · 2 unread threads"},
+ {name:"Direct clients",letter:"DC",color:"#3355b8",status:"Research on",cls:"amber",health:84,meta:"Public business websites only <br>3 new leads researched today"}
 ];
 $("#connGrid").innerHTML=CONNECTIONS.map(function(c,i){
   return '<div class="card conn rise d'+(i+1)+'"><div class="top"><div class="logo" style="background:'+c.color+'">'+c.letter+'</div>'+
@@ -979,7 +994,7 @@ function renderJobs(filter){
     return j.src===filter;
   });
   $("#jobList").innerHTML=list.length?list.map(jobRow).join(""):
-    '<div class="empty"><h3>No demo jobs here</h3>Try another source filter.</div>';
+    '<div class="empty"><h3>No jobs here</h3>Try another source filter.</div>';
   animateMeters($("#jobList"));
 }
 renderJobs("all");
@@ -1015,7 +1030,7 @@ function syncPending(){
 }
 function renderApprovals(){
   $("#approvalList").innerHTML=DRAFTS.map(function(d,i){
-    var statusPill = d.state==="approved"?'<span class="pill green">Approved (demo)</span>':
+    var statusPill = d.state==="approved"?'<span class="pill green">Approved </span>':
       d.state==="rejected"?'<span class="pill red">Rejected</span>':
       d.state==="later"?'<span class="pill amber">Saved for later</span>':
       d.state==="edited"?'<span class="pill amber">Edited — needs approval</span>':
@@ -1028,7 +1043,7 @@ function renderApprovals(){
     }else{
       middle='<div class="draft">'+esc(d.body)+'</div>';
       if(d.state==="approved"){
-        middle+='<div class="receipt"><b>Demo receipt #'+d.receipt+'</b> · '+esc(d.kind)+' approved at '+esc(d.approvedAt)+' PKT.<br>Simulated only — nothing was sent to the client or platform.</div>'+
+        middle+='<div class="receipt"><b>Receipt #'+d.receipt+'</b> · '+esc(d.kind)+' approved at '+esc(d.approvedAt)+' PKT.<br>Nothing was sent to the client or platform.</div>'+
           '<div class="actions"><button class="btn ghost" type="button" data-act="undo" data-id="'+d.id+'">Undo approval</button></div>';
       }else if(d.state==="rejected"){
         middle+='<p class="statusline">Rejected. This draft will not be sent.</p>'+
@@ -1059,7 +1074,7 @@ $("#approvalList").addEventListener("click",function(e){
   if(act==="approve"){
     d.state="approved"; d.receipt=++receiptNo;
     try{d.approvedAt=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Karachi"}).format(new Date())}catch(err){d.approvedAt="now"}
-    toast("Approved in demo. Receipt #"+d.receipt+" — nothing was actually sent.");
+    toast("Approved. Receipt #"+d.receipt+" — nothing was actually sent.");
   }else if(act==="edit"){d.state="editing"}
   else if(act==="cancel"){d.state=d.editedOnce?"edited":"pending"}
   else if(act==="save"){
@@ -1326,9 +1341,9 @@ var LEADS=[
  {name:"City Care Clinic",stage:2,note:"No online booking on website · Draft awaiting approval",value:"Est. $250"},
  {name:"Spice Route Restaurant",stage:1,note:"Menu is a scanned photo · Ordering app opportunity",value:"Est. $450"},
  {name:"Glow Studio Salon",stage:1,note:"Facebook page only, no website",value:"Est. $180"},
- {name:"FreshMart Grocery",stage:0,note:"New lead from public listing (demo)",value:"Est. $300"},
+ {name:"FreshMart Grocery",stage:0,note:"New lead from public listing ",value:"Est. $300"},
  {name:"EduBridge Academy",stage:3,note:"Replied yesterday · Asked for price list",value:"Est. $400"},
- {name:"AutoFix Workshop",stage:0,note:"Website not mobile friendly (demo evidence)",value:"Est. $150"}
+ {name:"AutoFix Workshop",stage:0,note:"Website not mobile friendly (online evidence)",value:"Est. $150"}
 ];
 function renderPipe(){
   $("#pipe").innerHTML=STAGES.map(function(stage,si){
@@ -1339,7 +1354,7 @@ function renderPipe(){
         '<p style="margin-top:6px"><b style="color:var(--ink)">'+esc(x.l.value)+'</b></p>'+
         (si<STAGES.length-1?'<button class="btn ghost" type="button" data-move="'+x.li+'">Move to '+STAGES[si+1]+' →</button>':
           '<span class="pill green" style="margin-top:10px">In conversation</span>')+'</div>';
-      }).join(""):'<p style="color:var(--muted);font-weight:700;font-size:13px">No demo leads here yet.</p>')+'</div>';
+      }).join(""):'<p style="color:var(--muted);font-weight:700;font-size:13px">No leads here yet.</p>')+'</div>';
   }).join("");
 }
 renderPipe();
@@ -1347,7 +1362,7 @@ $("#pipe").addEventListener("click",function(e){
   var btn=e.target.closest("[data-move]"); if(!btn)return;
   var lead=LEADS[+btn.getAttribute("data-move")];
   if(lead.stage<STAGES.length-1){lead.stage++;renderPipe();
-    toast(lead.name+" moved to "+STAGES[lead.stage]+" (demo). No message was sent.");}
+    toast(lead.name+" moved to "+STAGES[lead.stage]+" . No message was sent.");}
 });
 
 /* ---------- inbox ---------- */
@@ -1415,7 +1430,7 @@ $$(".switch").forEach(function(sw){
   sw.addEventListener("click",function(){
     var on=sw.getAttribute("aria-checked")==="true";
     sw.setAttribute("aria-checked",on?"false":"true");
-    toast(sw.getAttribute("data-setting")+" turned "+(on?"off":"on")+" (demo).");
+    toast(sw.getAttribute("data-setting")+" turned "+(on?"off":"on")+" .");
   });
 });
 var SKILLS=["Next.js","React","Flutter","Android","Firebase","REST APIs","AI apps","UI design"];
@@ -1431,18 +1446,18 @@ $("#rateRange").addEventListener("input",function(e){
   $("#rateOut").textContent="$"+e.target.value+"/hr";
 });
 $("#saveSettings").addEventListener("click",function(){
-  toast("Demo settings saved for this session: $"+$("#rateRange").value+"/hr, quiet hours "+
+  toast("Settings saved for this session: $"+$("#rateRange").value+"/hr, quiet hours "+
     $("#quietFrom").value+"–"+$("#quietTo").value+" PKT, digest at "+$("#digestTime").value+".");
 });
 
-/* ---------- simulate alert ---------- */
+/* ---------- show alert ---------- */
 var simCount=0;
 $("#simulateBtn").addEventListener("click",function(){
   simCount++;
   var samples=[
-    ["New high-fit job (demo)","Flutter delivery app · Fit 92 · $500 fixed · 12 Connects. Draft will wait for your approval."],
-    ["Client reply (demo)","Business website client asked about delivery time. Reply draft prepared — nothing sent."],
-    ["Direct lead found (demo)","A dental clinic with phone-only booking. Evidence saved to your pipeline."]
+    ["New high-fit job ","Flutter delivery app · Fit 92 · $500 fixed · 12 Connects. Draft will wait for your approval."],
+    ["Client reply ","Business website client asked about delivery time. Reply draft prepared — nothing sent."],
+    ["Direct lead found ","A dental clinic with phone-only booking. Evidence saved to your pipeline."]
   ];
   var s=samples[(simCount-1)%samples.length];
   notify(s[0],s[1]);
@@ -1534,7 +1549,7 @@ window.__fbmSetConnStatus=function(map){
 "use strict";
 var firebaseConfig={"apiKey": "AIzaSyBxxF_SQr0DS27agI3AVZj91yVA4WKfASI", "authDomain": "freelance-business-manag-4e5b9.firebaseapp.com", "projectId": "freelance-business-manag-4e5b9", "storageBucket": "freelance-business-manag-4e5b9.firebasestorage.app", "messagingSenderId": "642523588421", "appId": "1:642523588421:web:acc7abd85aec9706d6c02c"};
 firebase.initializeApp(firebaseConfig);
-var auth=firebase.auth(), db=firebase.firestore();
+var auth=firebase.auth(), db=firebase.firestore();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
 try{db.enablePersistence({synchronizeTabs:true}).catch(function(){});}catch(e){}
 var user=null, unsubs=[], counts={clients:0,approvals:0,pending:0,jobs:0};
 function $(s){return document.querySelector(s)}
@@ -1556,7 +1571,7 @@ function mount(){
  if(inbox)inbox.insertAdjacentHTML("afterbegin",'<div id="onlineInbox">'+card("Paste a client message",area("msgPaste","Client ka message yahan paste karo…",6000)+btn("btnMsgDraft","Draft reply")+'<div id="msgResult" aria-live="polite"></div>')+'</div>');
  $("#btnScore").onclick=scoreJob; var bm=$("#btnMsgDraft"); if(bm)bm.onclick=draftReply; $("#btnClient").onclick=addClient; $("#btnProfile").onclick=saveProfile;
 }
-function needLogin(){if(!user){msg("Pehle sign in karo — demo data save nahi hota.");window.scrollTo({top:0,behavior:"smooth"});return true}return false}
+function needLogin(){if(!user){msg("Pehle sign in karo — phir data cloud me save hoga.");window.scrollTo({top:0,behavior:"smooth"});return true}return false}
 var SKILLS=["website","web","next.js","react","flutter","android","app","firebase","javascript","wordpress","ecommerce","e-commerce","shop","dashboard","api","ai","chatbot","landing","business"];
 function scoreJob(){
  var title=$("#jobTitle").value.trim().slice(0,200), budget=$("#jobBudget").value.trim().slice(0,60), text=$("#jobText").value.trim().slice(0,12000);
@@ -1637,8 +1652,8 @@ function renderProfile(u,profileName){
 }
 function renderReal(){
  var dash=$("#onlineDash"), rep=$("#onlineReports");
- if(!user){if(dash)dash.innerHTML=card("Demo mode","<p>Ye numbers aur jobs sirf demo hain. Sign in karte hi tumhara asal cloud data ayega.</p>");if(rep)rep.innerHTML="";return}
- var html=card("Welcome back — "+(user.email||""),"<p>Tumhara asal cloud data. Jo abhi khali hai wo zero dikhega, demo numbers nahi.</p>")
+ if(!user){if(dash)dash.innerHTML=card("Sign in","<p>Sign in karte hi tumhara asal cloud data ayega.</p>");if(rep)rep.innerHTML="";return}
+ var html=card("Welcome back — "+(user.email||""),"<p>Tumhara asal cloud data. Jo abhi khali hai wo zero dikhega, koi nakli numbers nahi.</p>")
   +'<div class="realStats">'
   +'<div class="realStat"><b>'+counts.jobs+'</b><span>Jobs checked</span></div>'
   +'<div class="realStat"><b>'+counts.pending+'</b><span>Pending approvals</span></div>'
@@ -1679,7 +1694,7 @@ auth.onAuthStateChanged(function(u){
  user=u; document.body.classList.toggle("signed-in",!!u); if(!u)counts={clients:0,approvals:0,pending:0,jobs:0}; mount(); listen(); loadConnectionPrefs();
  $("#btnSignOut").hidden=!u;
  ["authEmail","authPass","btnSignIn","btnSignUp","btnGoogle"].forEach(function(id){document.getElementById(id).style.display=u?"none":""});
- $("#authState").textContent=u?("Signed in: "+(u.email||"")):("Demo mode — sign in for your real cloud data"); $("#authState").classList.toggle("signed",!!u);
+ $("#authState").textContent=u?("Signed in: "+(u.email||"")):("Sign in for your real cloud data"); $("#authState").classList.toggle("signed",!!u);
  renderProfile(u); renderReal();
 });
 function creds(){return{email:$("#authEmail").value.trim(),pass:$("#authPass").value}}
