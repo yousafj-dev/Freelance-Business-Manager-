@@ -41,8 +41,7 @@ main{padding:16px 16px 28px;min-width:0}
   body{padding-bottom:0}
   .app{grid-template-columns:248px 1fr;gap:0}
   .sidebar{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100dvh;padding:26px 18px;border-right:1px solid var(--line);background:var(--navbg);backdrop-filter:blur(14px)}
-  .bottomnav{display:none!important}
-  main{padding:30px 34px 48px}
+    main{padding:30px 34px 48px}
 }
 .brand{display:flex;align-items:center;gap:11px;margin-bottom:8px}
 .brandmark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none;
@@ -253,11 +252,6 @@ input[type="range"]{accent-color:var(--teal);width:170px;height:36px}
 .thumb.alt span{color:#f0dfae}
 .gigview{display:none}.gigview.show{display:block;animation:panelIn .45s cubic-bezier(.2,.9,.25,1)}
 /* bottom nav */
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);background:var(--navbg);backdrop-filter:blur(16px);
-  border-top:1px solid var(--line);padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.bottomnav .navbtn{flex-direction:column;gap:2px;padding:6px 2px;font-size:10.5px;border-radius:12px;position:relative;min-height:52px;align-items:center;justify-content:center;text-align:center}
-.bottomnav .navbtn .count{position:absolute;top:2px;right:calc(50% - 24px);margin:0;padding:1px 6px;font-size:10px}
-.bottomnav .navbtn.active{box-shadow:none;background:var(--panel2)}
 /* toast */
 #toast{position:fixed;left:50%;bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,24px);
   background:var(--navy);color:var(--bg);font-weight:800;font-size:14px;border-radius:15px;padding:13px 18px;box-shadow:var(--shadow);
@@ -473,16 +467,6 @@ input[type="range"]{accent-color:#cfa855}
 .navbtn.active{color:#1d1503;background:linear-gradient(125deg,#ecd29a,#c49b4a);border-color:transparent;
   box-shadow:0 12px 30px rgba(196,155,74,.35)}
 .navbtn .count{background:#f5efe3;color:#1d1503}
-.bottomnav{
-  left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  border:1px solid rgba(212,175,105,.35);border-radius:30px;
-  background:linear-gradient(160deg,rgba(34,26,16,.88),rgba(12,10,7,.9));
-  backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);
-  box-shadow:0 30px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,240,200,.14);
-  padding:8px;gap:2px}
-.bottomnav .navbtn{min-height:54px;font-size:10px;letter-spacing:.03em;border-radius:20px}
-.bottomnav .navbtn.active{background:linear-gradient(125deg,#ecd29a,#c49b4a);color:#1d1503}
-.bottomnav .navbtn .count{background:#1d1503;color:#ecd29a}
 #toast{bottom:calc(188px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:linear-gradient(140deg,#2a2012,#14100a);color:#f5efe3;border:1px solid rgba(212,175,105,.45);
   border-radius:999px;padding:14px 22px;box-shadow:0 26px 60px rgba(0,0,0,.6)}
@@ -520,8 +504,7 @@ input[type="range"]{accent-color:#cfa855}
     border:1px solid rgba(212,175,105,.55);background:rgba(212,175,105,.12);color:#ecd29a;cursor:pointer}
   .drawerClose{display:grid!important;place-items:center;width:46px;height:46px;margin-left:auto;border-radius:12px;
     border:1px solid rgba(212,175,105,.4);background:transparent;color:#ecd29a;font-size:20px}
-  .bottomnav{display:grid!important}
-  .hero,.gighero{padding:26px 20px}
+    .hero,.gighero{padding:26px 20px}
   .hero h1{font-size:clamp(34px,10vw,52px);overflow-wrap:break-word}
   img,svg,pre,table{max-width:100%}
 }
@@ -530,8 +513,7 @@ input[type="range"]{accent-color:#cfa855}
   .drawerClose{display:none!important}
   .drawerScrim{display:none!important}
   .topbar{display:none!important}
-  .bottomnav{display:none!important}
-  .sidebar{transform:none!important;visibility:visible!important}
+    .sidebar{transform:none!important;visibility:visible!important}
 }
 </style>
 <style id="perf-smooth-2026-12-28">
@@ -548,8 +530,7 @@ body::before,body::after{animation:none!important}
   *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   body::before,body::after{display:none!important}
   :root{--shadow:0 6px 18px rgba(0,0,0,.35)}
-  .bottomnav{background:rgba(16,12,7,.97)!important;box-shadow:0 10px 28px rgba(0,0,0,.5)!important}
-  .sidebar{box-shadow:16px 0 40px rgba(0,0,0,.5)!important;transition:transform .26s ease-out,visibility .26s!important}
+    .sidebar{box-shadow:16px 0 40px rgba(0,0,0,.5)!important;transition:transform .26s ease-out,visibility .26s!important}
   .topbar{background:rgba(10,8,6,.97)!important}
   .notif,#toast{box-shadow:0 12px 32px rgba(0,0,0,.5)!important}
   .navbtn{transition:background .15s,color .15s!important}
@@ -558,7 +539,7 @@ body::before,body::after{animation:none!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
-body.signed-in .demoOnly,body.signed-in .demo-badge,body.signed-in #simulateBtn,body.signed-in .hero .scan{display:none!important}
+body.signed-in .demoOnly,body.signed-in .hero .scan{display:none!important}
 body.signed-in #panel-reports>*:not(#onlineReports){display:none!important}
 body.signed-in #saveSettings,body.signed-in #panel-settings .foot{display:none!important}
 #authState.signed{opacity:1!important;font-weight:800;color:#ecd29a}
@@ -579,7 +560,7 @@ body.signed-in .drawerProfile{display:flex}
 /* fbm-nodemo-overflow-2026-12-28 */
 html,body{overflow-x:hidden!important;max-width:100%}
 *,*::before,*::after{box-sizing:border-box}
-.demoOnly,.demo-badge,#simulateBtn,.hero .scan{display:none!important}
+.demoOnly,.hero .scan{display:none!important}
 #panel-reports>*:not(#onlineReports){display:none!important}
 .app,main,.panel,.card,.hero,.connectGrid,.grid{min-width:0;max-width:100%}
 img,svg{max-width:100%}
@@ -591,12 +572,20 @@ img,svg{max-width:100%}
  .secthead{flex-wrap:wrap}
 }
 </style>
+<style id="fbm-home-real-nobottom-2026-12-28">
+/* fbm-home-real-nobottom-2026-12-28 */
+main{padding-bottom:28px!important}
+#homeStats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:720px){#homeStats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1100px){#homeStats{grid-template-columns:repeat(2,1fr)!important}.profileChip{display:none}body.signed-in .profileChip{display:inline-flex!important;max-width:100%}}
+#authState{white-space:normal}
+</style>
 </head>
 <body>
 <div id="authBar" style="position:sticky;top:0;z-index:60;background:rgba(10,8,5,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,105,.35);padding:12px 16px;color:#f5efe3;font-family:system-ui,sans-serif">
  <div style="max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
   <strong style="letter-spacing:.04em">AI Freelance Business Manager</strong>
-  <span id="authState" style="opacity:.8;font-size:13px">Sign in for your real cloud data</span>
+  <span id="authState" style="opacity:.95;font-size:13px;font-weight:700">Login check ho raha hai...</span>
   <span style="flex:1"></span>
   <input id="authEmail" type="email" autocomplete="email" placeholder="Email" style="padding:9px 12px;border-radius:10px;border:1px solid #6b5a33;background:#171208;color:#fff;max-width:180px">
   <input id="authPass" type="password" autocomplete="current-password" placeholder="Password" style="padding:9px 12px;border-radius:10px;border:1px solid #6b5a33;background:#171208;color:#fff;max-width:150px">
@@ -645,16 +634,15 @@ img,svg{max-width:100%}
         <p>Jobs checked, fit scored, drafts prepared — and every single one waiting for your tap. Shahzada Yousaf · Web, Android &amp; AI developer · $12/hr · Next.js / React / Flutter.</p>
         <div class="row">
           <span class="scan"><span class="dot"></span><span id="scanText">Ready when you are</span></span>
-          <button class="btn gold" id="simulateBtn" type="button">New job alert</button>
           <button class="btn" type="button" data-goto="gigstudio" style="color:#ecd29a">Open Gig Studio</button>
         </div>
       </div>
 
-      <div class="grid stats demoOnly">
-        <div class="card stat rise d1"><div class="label">New opportunities</div><div class="num" data-count="14">0</div><div class="sub"><span class="up">5 high-fit</span> today</div></div>
-        <div class="card stat rise d2"><div class="label">Pending approvals</div><div class="num" id="statPending" data-count="3">0</div><div class="sub">Drafts waiting for your tap</div></div>
-        <div class="card stat rise d3"><div class="label">Client replies</div><div class="num" data-count="4">0</div><div class="sub">2 need a reply draft</div></div>
-        <div class="card stat rise d4"><div class="label">Connects saved</div><div class="num" data-count="38">0</div><div class="sub">Weak jobs filtered out</div></div>
+      <div class="grid stats" id="homeStats">
+        <div class="card stat rise d1"><div class="label">Jobs checked</div><div class="num" id="statJobs">0</div><div class="sub">Paste a job to score it</div></div>
+        <div class="card stat rise d2"><div class="label">Pending approvals</div><div class="num" id="statPending">0</div><div class="sub">Drafts waiting for your tap</div></div>
+        <div class="card stat rise d3"><div class="label">Drafts saved</div><div class="num" id="statDrafts">0</div><div class="sub">In your cloud account</div></div>
+        <div class="card stat rise d4"><div class="label">Clients</div><div class="num" id="statClients">0</div><div class="sub">Saved in your pipeline</div></div>
       </div>
 
       <div class="card gate rise d2" style="margin-top:14px">
@@ -669,11 +657,8 @@ img,svg{max-width:100%}
       
       <div class="secthead"><h2>Connect your accounts</h2><p>Official access only — no bots, no scraping</p></div>
       <div class="connectGrid" id="connectGridDash"></div>
-      <div class="secthead demoOnly"><h2>Connection health</h2><p>Official access only</p></div>
-      <div class="grid cols3 demoOnly" id="connGrid"></div>
-
-      <div class="secthead demoOnly"><h2>Top matches right now</h2><div class="spacer"></div><button class="btn ghost" type="button" data-goto="jobs">See all jobs</button></div>
-      <div class="card rise demoOnly" id="topMatches"></div>
+      <div class="secthead"><h2>Top matches right now</h2><div class="spacer"></div><button class="btn ghost" type="button" data-goto="jobs">See all jobs</button></div>
+      <div class="card rise" id="topMatches" style="padding:18px"><p style="margin:0;opacity:.85">Abhi koi job check nahi hui. Jobs tab me pehli job paste karo — sab se achi fit wali jobs yahan ayengi.</p></div>
     </section>
 
     <!-- OPPORTUNITIES -->
@@ -692,7 +677,7 @@ img,svg{max-width:100%}
 
     <!-- APPROVALS -->
     <section class="panel" id="panel-approvals" aria-label="Approval Centre">
-      <div class="secthead" style="margin-top:4px"><h2>Approval Centre</h2><p><span id="pendingCount">3</span> drafts waiting</p></div>
+      <div class="secthead" style="margin-top:4px"><h2>Approval Centre</h2><p><span id="pendingCount">0</span> drafts waiting</p></div>
       <div class="card gate">
         <div class="shield" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
         <div>
@@ -862,7 +847,6 @@ img,svg{max-width:100%}
     <button class="btn ghost" type="button" id="connectPanelClose">Close</button>
   </div>
 </div>
-<nav class="bottomnav" id="bottomNav" aria-label="Main"></nav>
 <div class="notif" id="notif" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -887,11 +871,10 @@ function navHTML(compact){
   return TABS.map(function(t){
     return '<button class="navbtn" type="button" data-tab="'+t.id+'" aria-label="'+t.label+'">'+
       '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+t.icon+'</svg>'+
-      '<span>'+(compact&&t.short?t.short:t.label)+'</span>'+(t.badge?'<span class="count pendingBadge">3</span>':'')+'</button>';
+      '<span>'+(compact&&t.short?t.short:t.label)+'</span>'+(t.badge?'<span class="count pendingBadge">0</span>':'')+'</button>';
   }).join("");
 }
 $("#sideNav").innerHTML=navHTML(false);
-$("#bottomNav").innerHTML=navHTML(true);
 
 var current="dashboard";
 function showTab(id){
@@ -1450,18 +1433,6 @@ $("#saveSettings").addEventListener("click",function(){
     $("#quietFrom").value+"–"+$("#quietTo").value+" PKT, digest at "+$("#digestTime").value+".");
 });
 
-/* ---------- show alert ---------- */
-var simCount=0;
-$("#simulateBtn").addEventListener("click",function(){
-  simCount++;
-  var samples=[
-    ["New high-fit job ","Flutter delivery app · Fit 92 · $500 fixed · 12 Connects. Draft will wait for your approval."],
-    ["Client reply ","Business website client asked about delivery time. Reply draft prepared — nothing sent."],
-    ["Direct lead found ","A dental clinic with phone-only booking. Evidence saved to your pipeline."]
-  ];
-  var s=samples[(simCount-1)%samples.length];
-  notify(s[0],s[1]);
-});
 
 /* initial animation */
 requestAnimationFrame(function(){animateMeters(document);showTab("dashboard")});
@@ -1562,7 +1533,7 @@ function btn(id,label){return '<button id="'+id+'" type="button" style="padding:
 function mount(){
  if($("#onlineJobs"))return;
  var jobs=$("#panel-jobs"), appr=$("#panel-approvals"), crm=$("#panel-crm"), set=$("#panel-settings"), dash=$("#panel-dashboard"), inbox=$("#panel-inbox"), rep=$("#panel-reports");
- if(dash)dash.insertAdjacentHTML("afterbegin",'<div id="onlineDash"></div>');
+ if(dash){var hero=dash.querySelector(".hero");if(hero)hero.insertAdjacentHTML("afterend",'<div id="onlineDash"></div>');else dash.insertAdjacentHTML("afterbegin",'<div id="onlineDash"></div>');}
  if(jobs)jobs.insertAdjacentHTML("afterbegin",'<div id="onlineJobs">'+card("Check a real job (paste it here)",input("jobTitle","Job title")+input("jobBudget","Budget e.g. $300 or $15/hr")+area("jobText","Paste the full job description here…",12000)+btn("btnScore","Score + draft proposal")+'<div id="jobResult" aria-live="polite"></div>')+'</div>');
  if(appr)appr.insertAdjacentHTML("afterbegin",'<div id="onlineApprovals"></div>');
  if(crm)crm.insertAdjacentHTML("afterbegin",'<div id="onlineClients">'+card("Add a client",input("clName","Client / business name")+input("clContact","Contact (email or profile link)")+input("clNeed","What they need")+btn("btnClient","Save client to cloud"))+'<div id="clientList"></div></div>');
@@ -1650,26 +1621,29 @@ function renderProfile(u,profileName){
  if(chip)chip.innerHTML=av+'<span><b>'+esc(name)+'</b><small>'+esc(u.email||"")+'</small></span>';
  if(dr)dr.innerHTML=av+'<span><b>'+esc(name)+'</b><br><small style="opacity:.75">'+esc(u.email||"")+'</small></span>';
 }
+function setText(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
 function renderReal(){
  var dash=$("#onlineDash"), rep=$("#onlineReports");
- if(!user){if(dash)dash.innerHTML=card("Sign in","<p>Sign in karte hi tumhara asal cloud data ayega.</p>");if(rep)rep.innerHTML="";return}
- var html=card("Welcome back — "+(user.email||""),"<p>Tumhara asal cloud data. Jo abhi khali hai wo zero dikhega, koi nakli numbers nahi.</p>")
-  +'<div class="realStats">'
-  +'<div class="realStat"><b>'+counts.jobs+'</b><span>Jobs checked</span></div>'
-  +'<div class="realStat"><b>'+counts.pending+'</b><span>Pending approvals</span></div>'
-  +'<div class="realStat"><b>'+counts.approvals+'</b><span>Drafts saved</span></div>'
-  +'<div class="realStat"><b>'+counts.clients+'</b><span>Clients</span></div></div>'
-  +(counts.jobs+counts.approvals+counts.clients===0?card("Shuruaat yahan se","<p>Abhi cloud khali hai. Jobs tab me pehli job paste karo, ya Clients me pehla client add karo.</p>"):"");
- if(dash)dash.innerHTML=html;
- if(rep)rep.innerHTML=card("Daily digest — asal data","<p>Jobs checked: <b>"+counts.jobs+"</b> · Pending approvals: <b>"+counts.pending+"</b> · Drafts: <b>"+counts.approvals+"</b> · Clients: <b>"+counts.clients+"</b></p><p>Baghair tumhare Approve ke kuch nahi bheja gaya.</p>");
+ setText("statJobs",counts.jobs);setText("statPending",counts.pending);setText("statDrafts",counts.approvals);setText("statClients",counts.clients);
+ document.querySelectorAll(".pendingBadge").forEach(function(e){e.textContent=counts.pending});
  var pc=$("#pendingCount"); if(pc)pc.textContent=counts.pending;
+ if(!user){if(dash)dash.innerHTML="";if(rep)rep.innerHTML="";var tm=$("#topMatches");if(tm)tm.innerHTML='<p style="margin:0;opacity:.85">Login karo, phir tumhari check ki hui jobs me se sab se achi fit wali yahan ayengi.</p>';return}
+ if(dash)dash.innerHTML=(counts.jobs+counts.approvals+counts.clients===0?card("Shuruaat yahan se","<p>Abhi cloud khali hai. Jobs tab me pehli job paste karo, ya Clients me pehla client add karo.</p>"):"");
+ if(rep)rep.innerHTML=card("Daily digest — asal data","<p>Jobs checked: <b>"+counts.jobs+"</b> · Pending approvals: <b>"+counts.pending+"</b> · Drafts: <b>"+counts.approvals+"</b> · Clients: <b>"+counts.clients+"</b></p><p>Baghair tumhare Approve ke kuch nahi bheja gaya.</p>");
+}
+function renderTopMatches(snap){
+ var tm=$("#topMatches");if(!tm)return;
+ var jobs=[];snap.forEach(function(d){jobs.push(d.data())});
+ jobs.sort(function(a,b){return (b.score||0)-(a.score||0)});
+ if(!jobs.length){tm.innerHTML='<p style="margin:0;opacity:.85">Abhi koi job check nahi hui. Jobs tab me pehli job paste karo — sab se achi fit wali jobs yahan ayengi.</p>';return}
+ tm.innerHTML=jobs.slice(0,3).map(function(j){return '<div style="padding:10px 0;border-bottom:1px solid rgba(212,175,105,.2)"><b>'+esc(j.title||"Job")+'</b><br><span style="opacity:.85">Fit '+(j.score||0)+'/100'+(j.budget?' · '+esc(j.budget):'')+'</span></div>'}).join("");
 }
 function listen(){
  unsubs.forEach(function(u){u()});unsubs=[];
  if(!user)return;
  unsubs.push(db.collection("users").doc(user.uid).collection("clients").orderBy("createdAt","desc").limit(100).onSnapshot(function(snap){counts.clients=snap.size;renderClients(snap);renderReal()},function(e){msg(e.message)}));
  unsubs.push(db.collection("users").doc(user.uid).collection("approvals").orderBy("createdAt","desc").limit(100).onSnapshot(function(snap){counts.approvals=snap.size;counts.pending=0;snap.forEach(function(d){if((d.data().status||"pending")==="pending")counts.pending++});renderApprovals(snap);renderReal()},function(e){msg(e.message)}));
- unsubs.push(db.collection("users").doc(user.uid).collection("jobs").limit(200).onSnapshot(function(snap){counts.jobs=snap.size;renderReal()},function(){}));
+ unsubs.push(db.collection("users").doc(user.uid).collection("jobs").limit(200).onSnapshot(function(snap){counts.jobs=snap.size;renderTopMatches(snap);renderReal()},function(){}));
  db.collection("users").doc(user.uid).get().then(function(s){if(s.exists){var d=s.data();if($("#pfName")){$("#pfName").value=d.name||(user.displayName||"");$("#pfRate").value=d.rate||12;$("#pfSkills").value=d.skills||""} renderProfile(user,d.name||null)}}).catch(function(){});
 }
 
@@ -1694,14 +1668,14 @@ auth.onAuthStateChanged(function(u){
  user=u; document.body.classList.toggle("signed-in",!!u); if(!u)counts={clients:0,approvals:0,pending:0,jobs:0}; mount(); listen(); loadConnectionPrefs();
  $("#btnSignOut").hidden=!u;
  ["authEmail","authPass","btnSignIn","btnSignUp","btnGoogle"].forEach(function(id){document.getElementById(id).style.display=u?"none":""});
- $("#authState").textContent=u?("Signed in: "+(u.email||"")):("Sign in for your real cloud data"); $("#authState").classList.toggle("signed",!!u);
+ $("#authState").innerHTML=u?('<span style="color:#4ade80">●</span> Login ho gaya: '+esc(u.displayName||u.email||"Yousaf")):("Login nahi hai — Google se login karo"); $("#authState").classList.toggle("signed",!!u);
  renderProfile(u); renderReal();
 });
 function creds(){return{email:$("#authEmail").value.trim(),pass:$("#authPass").value}}
 $("#btnSignIn").onclick=function(){var c=creds();auth.signInWithEmailAndPassword(c.email,c.pass).then(function(){msg("Sign in ho gaya.")}).catch(function(e){msg(e.message)})};
 $("#btnSignUp").onclick=function(){var c=creds();if(c.pass.length<8){msg("Password kam az kam 8 haroof ka rakho.");return}auth.createUserWithEmailAndPassword(c.email,c.pass).then(function(){msg("Account ban gaya, sign in ho gaya.")}).catch(function(e){msg(e.message)})};
 function googleErr(e){var m=(e&&e.message)||"Google login nahi hua.";if(e&&e.code==="auth/internal-error")m="Google login me masla aya. Page refresh karke dobara Google dabao; agar phir bhi na ho to email/password se sign in karo.";msg(m)}
-auth.getRedirectResult().then(function(r){if(r&&r.user)msg("Google se sign in ho gaya.")}).catch(googleErr);
+auth.getRedirectResult().then(function(r){if(r&&r.user)msg("✅ Google se login ho gaya: "+(r.user.displayName||r.user.email||""))}).catch(googleErr);
 $("#btnGoogle").onclick=function(){
  var provider=new firebase.auth.GoogleAuthProvider();
  var isTouch=(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||("ontouchstart" in window)||navigator.maxTouchPoints>0||window.innerWidth<=1100;
